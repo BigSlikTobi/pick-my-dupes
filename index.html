@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f6f8fc">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Share your spare trading cards in one link. Collectors tap the numbers they want and copy a reply for your chat. No account needed.">
+  <title>Pick My Dupes · Trading card pick lists</title>
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSI+CjxyZWN0IHg9IjMiIHk9IjYiIHdpZHRoPSIyNyIgaGVpZ2h0PSIzNSIgcng9IjUiIGZpbGw9IiMxNTNiYWYiIHRyYW5zZm9ybT0icm90YXRlKC0xMyAxNiAyNCkiLz4KPHJlY3QgeD0iMTQiIHk9IjUiIHdpZHRoPSIyOSIgaGVpZ2h0PSIzOCIgcng9IjUuNSIgZmlsbD0iIzI3NWJmZiIgc3Ryb2tlPSIjZjZmOGZjIiBzdHJva2Utd2lkdGg9IjIuNSIgdHJhbnNmb3JtPSJyb3RhdGUoMTAgMjggMjQpIi8+CjxwYXRoIGQ9Im0yMC44IDIzLjggNS4yIDUuNyAxMC4xLTEwLjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzLjkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L3N2Zz4K" type="image/svg+xml">
+  <style>
+*{box-sizing:border-box}
+:root{
+  --paper:#f6f8fc;--ink:#121e39;--gray:#52607a;--blue:#2456ea;--darker:#1643c9;
+  --line:#dce2ed;--pale:#edf3ff;
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,sans-serif;
+  color:var(--ink);background:var(--paper);font-synthesis:none;
+  -webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased
+}
+[hidden]{display:none!important}
+body,h1,h2,h3,p,form,fieldset,legend{margin:0;padding:0}
+body{min-width:280px;min-height:100vh;min-height:100svh;font-size:1rem;line-height:1.55;display:flex;flex-direction:column}
+button,input,textarea{font:inherit;color:inherit;min-width:0;margin:0}
+button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button{border:none;background:none;cursor:pointer;padding:0}
+a{text-decoration:none;color:inherit}
+button:disabled{cursor:default}
+button,a,.limits span{transition:background .15s ease,color .15s ease,border-color .15s ease,transform .15s ease}
+a:focus-visible,button:focus-visible,.limits input:focus-visible+span{outline:3px solid #1853fb;outline-offset:4px}
+h1:focus,h2:focus{outline:none}
+::selection{background:#d2e0ff;color:var(--ink)}
+.wrap{width:min(1120px,88%);margin-inline:auto}
+.icons{width:0;height:0;position:absolute;overflow:hidden}
+.icon{display:inline-block;width:1.2em;height:1.2em;stroke:currentColor;fill:none;stroke-width:1.95;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.mast{border-bottom:1px solid #dfe5ef}
+.bar,.brand,.row,.text-btn,.primary,.outline,.preview,.footnote,.close{display:flex;align-items:center}
+.bar,.row{justify-content:space-between;gap:12px}
+.bar{min-height:86px}
+.brand{font-weight:850;font-size:1.47rem;letter-spacing:-.06em;gap:10px;line-height:1.1}
+.brand img{width:1.76em;height:1.76em}
+.text-btn{gap:7px;min-height:40px;font-size:.925rem;font-weight:650;letter-spacing:-.018em}
+.about{color:#303f5a;gap:9px}
+.about .icon{width:1.28rem;height:1.28rem}
+.accent{color:#194fdf;font-weight:650}
+.text-btn:hover,a.accent:hover{color:var(--darker);text-decoration:underline;text-underline-offset:4px}
+main{flex:1;display:grid;grid-template-columns:minmax(0,1fr);align-items:center}
+.columns{display:grid;align-items:center;grid-template-columns:1.04fr 1fr;gap:7.6%;padding-block:clamp(46px,7.2vh,94px) clamp(58px,9vh,116px)}
+.intro{min-width:0;position:relative;isolation:isolate}
+.intro h1{font-size:clamp(2.5rem,5.08vw,4.08rem);font-weight:850;line-height:1.04;letter-spacing:-.071em;margin-left:-.04em}
+.intro h1 span{display:inline-block;position:relative;color:var(--blue)}
+.underline{position:absolute;left:1%;width:99%;bottom:-.2em;transform:rotate(-.8deg)}
+.intro p{font-size:clamp(1.05rem,1.52vw,1.22rem);letter-spacing:-.016em;line-height:1.57;color:#43516b;max-width:23em;margin-top:1.9em}
+.deck{display:block;width:96%;height:auto;margin:clamp(20px,3.8vh,38px) auto -2% -2%;user-select:none;pointer-events:none}
+.intro:after{position:absolute;content:'';bottom:-6%;left:-24%;height:64%;width:140%;z-index:-1;background:radial-gradient(ellipse at center,#e0eafe 0%,transparent 69%);pointer-events:none}
+.panel,dialog{background:white;border:1px solid var(--line);border-radius:24px;padding:clamp(28px,3.04vw,42px);box-shadow:0 15px 44px rgba(32,54,104,.065),0 3px 6px rgba(28,55,98,.035);min-width:0}
+h2{font-size:1.72rem;letter-spacing:-.053em;font-weight:780;line-height:1.2}
+.heading{margin-bottom:24px}
+label,legend{font-weight:650;font-size:.97rem;line-height:1.45;letter-spacing:-.014em}
+input[type=text],textarea{display:block;width:100%;margin-top:8px;background:#fff;border:1.5px solid #c9d2e2;border-radius:11px;font-size:1rem;line-height:1.45;padding:13px 15px;outline:none;appearance:none;box-shadow:0 1px 3px #14244105}
+textarea{resize:vertical;min-height:90px;max-height:42vh}
+#numbers{height:115px}
+input::placeholder,textarea::placeholder{color:#77839a;opacity:1}
+input[type=text]:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2456ea1a}
+input[aria-invalid=true],textarea[aria-invalid=true]{border-color:#b52737}
+.field{margin-bottom:21px}
+#count{font-size:.875rem;line-height:1.5;font-weight:600;color:var(--blue)}
+.hint,.note,.error,.footnote{font-size:.89rem;line-height:1.48;color:var(--gray);letter-spacing:-.008em}
+.hint,.error{margin-top:8px}
+.error{color:#ad1f34}
+.error:not([hidden])+.hint{display:none}
+fieldset{border:0;min-width:0;margin-bottom:28px}
+.limits{display:flex;gap:9px;margin-top:9px}
+.limits label{flex:1;position:relative}
+.limits input{position:absolute;opacity:0;width:1px;height:1px}
+.limits span{font-size:.945rem;min-height:45px;padding:8px 0;display:grid;place-items:center;cursor:pointer;color:#39465e;font-weight:550;border-radius:10px;border:1px solid #ccd5e4}
+.limits label:hover span,.outline:hover{background:#f6f8fc}
+.limits input:checked+span{background:var(--pale);color:var(--darker);font-weight:700;border-color:var(--blue);box-shadow:0 0 0 .5px var(--blue) inset}
+.primary,.outline,.preview{width:100%;justify-content:center;gap:10px;border-radius:12px;min-height:54px;font-weight:670;font-size:1.05rem;letter-spacing:-.014em}
+.primary{color:white;background:var(--blue);box-shadow:inset 0 -2px 0 #092eaa4d,0 3px 8px #1a46cc1a}
+.primary .icon{stroke-width:2.2}
+.primary:not(:disabled):hover{background:var(--darker);transform:translateY(-1px)}
+.primary:not(:disabled):active,.grid button:active:not(:disabled){transform:translateY(1px)}
+.primary:disabled{background:#dfe6f3;color:#546179;box-shadow:none}
+.footnote{justify-content:center;gap:6px;margin-top:17px;font-size:.84rem;text-align:center}
+.footnote .icon{width:16px;height:16px}
+.summary{padding:20px;background:#f1f5ff;border:1px solid #dce5fc;border-radius:13px;margin:0 0 26px}
+h3{font-size:1.25rem;font-weight:740;letter-spacing:-.035em;line-height:1.3;overflow-wrap:anywhere}
+.summary p{margin-top:5px;font-size:.94rem;color:var(--gray)}
+#url{color:var(--gray);font-size:1rem}
+.share-actions{display:flex;gap:10px;margin-top:17px}
+.outline{color:#213760;flex:0 0 34%;border:1px solid #cad4e5}
+.preview{margin:14px auto;color:var(--blue);font-size:1rem}
+.preview:hover{background:var(--pale)}
+#link-info{text-align:center}
+#open-preview.primary{margin-bottom:20px}
+.note{border-top:1px solid var(--line);padding-top:18px}
+dialog{color:var(--ink);width:min(94vw,480px);max-height:90svh;overscroll-behavior:contain;padding:32px}
+dialog::backdrop{background:#121c3490;backdrop-filter:blur(3px)}
+body:has(dialog[open]){overflow:hidden}
+.close{justify-content:center;border-radius:100%;height:40px;width:40px;flex-shrink:0;background:var(--paper)}
+.close:hover{background:#e8eef8}
+.close .icon{height:22px;width:22px}
+ol{list-style:none;padding:0;counter-reset:guide;margin:0}
+li{counter-increment:guide;padding-left:44px;position:relative;margin:0 0 20px}
+li:before{content:counter(guide);position:absolute;left:0;top:0;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#e7eeff;color:var(--darker);font-weight:700}
+li p,#copy-status,#problem{margin-top:3px;color:var(--gray);line-height:1.5}
+#draft{margin:16px 0}
+#message .note{margin-top:22px}
+#message .heading{margin-bottom:14px}
+#broken{margin:48px auto;max-width:min(91%,460px)}
+#problem{margin:14px 0 24px}
+.collect{width:min(820px,90%);min-width:0;margin:0 auto;align-self:start;padding:clamp(30px,7vh,65px) 0 calc(206px + env(safe-area-inset-bottom))}
+.pick-head{margin-bottom:32px}
+.overline{font-size:.86rem;font-weight:750;color:var(--blue);text-transform:uppercase;letter-spacing:.075em}
+.collect h1{font-size:clamp(2rem,4vw,3rem);line-height:1.16;letter-spacing:-.055em;font-weight:800;overflow-wrap:anywhere;margin:8px 0 12px}
+#prompt,.end{font-size:1.05rem;color:#44536b;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(85px,1fr));gap:10px}
+.grid button{border:1px solid #cbd6e8;border-radius:11px;min-height:57px;background:white;box-shadow:0 2px 2px #173a8310;font-size:1.06rem;font-weight:660;font-variant-numeric:tabular-nums;letter-spacing:-.02em;position:relative;scroll-margin-block:25px 190px}
+@media(hover:hover){.grid button:not(:disabled):hover{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue)}}
+.grid button[aria-pressed=true]{background:var(--blue);border-color:#1546d1;color:white}
+.grid button[aria-pressed=true]:after{content:'';position:absolute;top:7px;right:6px;width:7px;height:3px;border:solid white;border-width:0 0 2px 2px;transform:rotate(-45deg)}
+.grid button:disabled{opacity:.59;background:#edf1f8;box-shadow:none}
+.end{text-align:center;margin:32px 0 0;font-size:.95rem}
+.dock{position:fixed;bottom:0;left:0;right:0;background:white;box-shadow:0 -4px 22px #1228640b;border-top:1px solid var(--line);padding:16px 0 calc(16px + env(safe-area-inset-bottom));z-index:2}
+.dock-inner{width:min(820px,90%);margin:auto;display:grid;align-items:center;grid-template-columns:minmax(0,1fr) 220px;gap:2px 36px}
+.dock .primary{grid-area:1/2/3/3}
+.dock .row{justify-content:flex-start;gap:20px;align-self:center;line-height:1.35}
+#clear{min-height:32px}
+#picked{font-weight:680;letter-spacing:-.02em}
+#picks{font-size:.94rem;color:var(--gray);line-height:1.4;max-height:2.8em;overflow:auto;align-self:start;overflow-wrap:anywhere}
+#picks:empty{display:none}
+@media(max-width:1050px){
+  .wrap{width:91%}.columns{gap:4.5%}.intro h1{font-size:5.15vw}
+  .footnote{font-size:.81rem}.panel{padding:28px}
+}
+@media(max-width:850px){
+  .wrap{width:min(92%,590px)}.bar{min-height:70px}
+  .mast .wrap{width:92%;max-width:none}.columns{grid-template-columns:1fr;gap:25px;padding:35px 0 48px}
+  .intro h1{font-size:clamp(2rem,6.6vw,2.85rem)}.intro p{font-size:1.04rem;max-width:100%;margin-top:22px;line-height:1.45}
+  .deck{width:36%;position:absolute;right:-2%;top:0;margin:0}
+  .intro:after{display:none}.panel{padding:30px}.footnote{font-size:.86rem}
+}
+@media(max-width:600px){
+  .wrap,.mast .wrap,.collect,.dock-inner{width:calc(100% - 36px)}
+  .bar{min-height:65px}.brand{font-size:1.22rem;gap:7px}.about{font-size:.875rem;gap:6px}
+  .about .icon{width:1.11rem;height:1.11rem}
+  .columns{padding:25px 0 30px;gap:21px}
+  .intro h1{font-size:clamp(1.75rem,7.55vw,2.67rem);letter-spacing:-.064em;line-height:1.05}
+  .deck{width:35%;right:-2%;top:-1px}
+  .intro p{font-size:1rem;line-height:1.42;margin-top:19px;letter-spacing:-.015em}
+  .panel,dialog{padding:22px;border-radius:20px}
+  h2{font-size:1.42rem}.heading{margin-bottom:15px}
+  .text-btn{font-size:.875rem}.heading .text-btn{min-height:36px}
+  input[type=text],textarea{padding:11px 12px;margin-top:6px}
+  #numbers{height:92px}.field{margin-bottom:16px}
+  .hint,.error{font-size:.855rem;margin-top:6px}
+  .limits{gap:7px;margin-top:7px}.limits span{font-size:.88rem}
+  fieldset{margin-bottom:21px}.primary,.outline{min-height:50px}
+  .footnote{font-size:.785rem;line-height:1.38;margin-top:14px;gap:5px}.footnote .icon{height:15px;width:15px}
+  .summary{padding:16px;margin-bottom:18px}
+  .pick-head{margin-bottom:23px}.collect{padding-top:25px}.collect h1{margin-top:4px}
+  #prompt{font-size:1rem;line-height:1.45}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:8px}.grid button{min-height:53px;font-size:1rem}
+  .dock{padding:10px 0 calc(12px + env(safe-area-inset-bottom))}
+  .dock-inner{display:flex;flex-direction:column;align-items:stretch;gap:4px}
+  .dock .row{align-self:stretch;justify-content:space-between;min-height:30px}
+  .dock .primary{margin-top:4px}#picked{font-size:.96rem}
+  #picks{font-size:.88rem;max-height:2.8em}
+}
+@media(max-width:380px){
+  .deck{width:31%;right:-3%;top:3px}
+  .panel,dialog{padding:16px}.wrap,.mast .wrap,.collect,.dock-inner{width:calc(100% - 26px)}
+  .intro h1{font-size:7.65vw}.brand{font-size:1.11rem}.about{font-size:.82rem}
+  .limits span{font-size:.83rem}.footnote{font-size:.77rem}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+
+</style>
+  
+</head>
+<body>
+  <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.3 2.7Q12 12.4 12 14M12 17v.02"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="link" viewBox="0 0 24 24"><path d="m9.5 14.5 5-5M10 6l2-2a5.65 5.65 0 0 1 8 8l-2 2M14 18l-2 2a5.65 5.65 0 0 1-8-8l2-2"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5 11-11"/></symbol>
+    <symbol id="dice" viewBox="0 0 24 24"><g transform="rotate(13 12 12)"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M8 8h.1M12 12h.1M16 16h.1" stroke-width="2.9"/></g></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15.5 4.5q0-2-2.5-2H5A2.5 2.5 0 0 0 2.5 5v8q0 2.5 2 2.5"/></symbol>
+    <symbol id="share-icon" viewBox="0 0 24 24"><path d="M12 14V2m-4 4 4-4 4 4M7 10H4v11h16V10h-3"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="11" rx="2.5"/><path d="M7.5 10V7a4.5 4.5 0 1 1 9 0v3M12 14.5v2"/></symbol>
+    <symbol id="pen" viewBox="0 0 24 24"><path d="m3 21 5-1 13-13-4-4L4 16ZM14 6l4 4"/></symbol>
+    <symbol id="preview" viewBox="0 0 24 24"><path d="M2 12Q12-4 22 12 12 28 2 12Z"/><circle cx="12" cy="12" r="3.5"/></symbol>
+  </svg>
+  <header class="mast">
+    <div class="wrap bar">
+      <a class="brand" href="./" aria-label="Pick My Dupes home"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSI+CjxyZWN0IHg9IjMiIHk9IjYiIHdpZHRoPSIyNyIgaGVpZ2h0PSIzNSIgcng9IjUiIGZpbGw9IiMxNTNiYWYiIHRyYW5zZm9ybT0icm90YXRlKC0xMyAxNiAyNCkiLz4KPHJlY3QgeD0iMTQiIHk9IjUiIHdpZHRoPSIyOSIgaGVpZ2h0PSIzOCIgcng9IjUuNSIgZmlsbD0iIzI3NWJmZiIgc3Ryb2tlPSIjZjZmOGZjIiBzdHJva2Utd2lkdGg9IjIuNSIgdHJhbnNmb3JtPSJyb3RhdGUoMTAgMjggMjQpIi8+CjxwYXRoIGQ9Im0yMC44IDIzLjggNS4yIDUuNyAxMC4xLTEwLjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzLjkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L3N2Zz4K" width="42" height="42" alt="">Pick My Dupes</a>
+      <button class="text-btn about" id="show-help"><svg class="icon"><use href="#help"/></svg>How it works</button>
+    </div>
+  </header>
+  <main>
+    <noscript>Turn on JavaScript to make or open a card list.</noscript>
+    <div id="maker" class="wrap columns">
+      <section class="intro">
+        <h1>Share your dupes.<br><span>Let them pick.<svg class="underline" viewBox="0 0 390 20" fill="none" aria-hidden="true"><path d="M5 16C100 2 288-3 383 10c6 1 6 6-2 6C230 6 134 13 9 20c-10 0-11-3-4-4Z" fill="currentColor"/></svg></span></h1>
+        <p>Share your spare trading cards with one link. Other collectors tap the numbers they want and send you their picks.</p>
+        <img class="deck" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTAgMjg0IiBmaWxsPSJub25lIiBjb2xvcj0iIzEyMjAzZCI+CjxkZWZzPgogPGZpbHRlciBpZD0idW5kZXIiIHg9Ii0zNSUiIHk9Ii01MCUiIHdpZHRoPSIxODAlIiBoZWlnaHQ9IjIyMCUiPjxmZUdhdXNzaWFuQmx1ciBzdGREZXZpYXRpb249IjciLz48L2ZpbHRlcj4KIDxmaWx0ZXIgaWQ9ImxpZnQiIHg9Ii0zMCUiIHk9Ii0zMCUiIHdpZHRoPSIxNjAlIiBoZWlnaHQ9IjE4MCUiPjxmZURyb3BTaGFkb3cgZHg9IjIiIGR5PSI2IiBzdGREZXZpYXRpb249IjMiIGZsb29kLWNvbG9yPSIjMTUyYTU5IiBmbG9vZC1vcGFjaXR5PSIuMjIiLz48L2ZpbHRlcj4KIDxwYXR0ZXJuIGlkPSJkb3RzIiB3aWR0aD0iNSIgaGVpZ2h0PSI1IiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIiBwYXR0ZXJuVHJhbnNmb3JtPSJyb3RhdGUoLTE1KSI+PGNpcmNsZSBjeD0iMi41IiBjeT0iMi41IiByPSIxLjI1IiBmaWxsPSJjdXJyZW50Q29sb3IiLz48L3BhdHRlcm4+CiA8bGluZWFyR3JhZGllbnQgaWQ9ImZvaWwiIHgxPSIwIiB4Mj0iMSIgeTE9IjAiIHkyPSIuOCI+PHN0b3Agc3RvcC1jb2xvcj0iI2ZmZiIvPjxzdG9wIG9mZnNldD0iLjI1IiBzdG9wLWNvbG9yPSIjYzVlM2ZmIi8+PHN0b3Agb2Zmc2V0PSIuNDUiIHN0b3AtY29sb3I9IiNmZmYiLz48c3RvcCBvZmZzZXQ9Ii43MiIgc3RvcC1jb2xvcj0iI2RmZWNmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmZiIvPjwvbGluZWFyR3JhZGllbnQ+CiA8bGluZWFyR3JhZGllbnQgaWQ9ImZpZWxkIiB4MT0iMCIgeDI9Ii42IiB5MT0iMCIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiM0ODdmZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxNjQzZDUiLz48L2xpbmVhckdyYWRpZW50PgogPHBhdGggaWQ9ImJ1cnN0IiBkPSJNNzUgMTAwIDAgMTFWMEgxMEw3NSAxMDAgNTEgMEg2M0w3NSAxMDAgOTYgMEgxMTRMNzUgMTAwIDE1MCA4VjI4TDc1IDEwMCAxNTAgNjlWODNMNzUgMTAwIDE1MCAxMTRWMTMyTDc1IDEwMCAxNTAgMTczVjE5N0w3NSAxMDAgMTA3IDIxMEg5MEw3NSAxMDAgNTMgMjEwSDMyTDc1IDEwMCAwIDIwMFYxNzRMNzUgMTAwIDAgMTQxVjEyN0w3NSAxMDAgMCA5MlY3Nkw3NSAxMDBaIi8+CiA8cGF0aCBpZD0ic3RhciIgZD0ibTAtMTAgMi45IDYuMkwxMC0zbC01LjMgNSAuOSA3LjNMMCA1LjlsLTYuMiAzLjRMLTUgMmwtNS01IDctLjhaIi8+CiA8cGF0aCBpZD0ic2hpbmUiIGQ9Ik0wLTE2UTItMiAxNCAwIDIgMiAwIDE2LTIgMi0xNCAwLTItMiAwLTE2WiIvPgogPGcgaWQ9InRyaW8iIGZpbGw9ImN1cnJlbnRDb2xvciI+PHVzZSBocmVmPSIjc3RhciIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTE2IDApIHNjYWxlKC41KSIvPjx1c2UgaHJlZj0iI3N0YXIiIHRyYW5zZm9ybT0ic2NhbGUoLjY4KSIvPjx1c2UgaHJlZj0iI3N0YXIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE2IDApIHNjYWxlKC41KSIvPjwvZz4KIDxwYXRoIGlkPSJzdHJpcGUiIGQ9Im0wIDE3NCAxNTAtMzl2N0wwIDE4MnpNMCAxODZsMTUwLTM5djNMMCAxODlaIi8+CiA8ZyBpZD0iZnJhbWUiIHN0cm9rZT0iY3VycmVudENvbG9yIiBzdHJva2Utd2lkdGg9IjIuNCI+PHJlY3QgeD0iLTciIHk9Ii03IiB3aWR0aD0iMTY0IiBoZWlnaHQ9IjIyNCIgcng9IjExIiBmaWxsPSJ1cmwoI2ZvaWwpIi8+PHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjE1MCIgaGVpZ2h0PSIyMTAiIHJ4PSI1IiBmaWxsPSJpbmhlcml0IiBzdHJva2Utd2lkdGg9IjEuOCIvPjwvZz4KIDxnIGlkPSJzZWFtIiBzdHJva2U9IiNlOTU3NDciIHN0cm9rZS13aWR0aD0iMi45IiBzdHJva2UtbGluZWNhcD0icm91bmQiPjxwYXRoIGQ9Ik0tMzYtNDFxMzkgMzIgMCA4MSIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48cGF0aCBkPSJtLTM2LTM2IDExLTJtLTUgMTAgMTEtMm0tNiAxMCAxMS0ybS05IDEyIDExLTFtLTExIDEwIDExIDJtLTEzIDggMTEgM20tMTQgNiAxMSA0bS0xNiA0IDExIDVtLTE3IDEgMTEgNiIvPjwvZz4KPC9kZWZzPgo8IS0tIEEgcHJpbnRlZCBkb3Qgc2NyZWVuLCByZWdpc3RyYXRpb24gbWFya3MgYW5kIGdsaW50cyBmcmFtZSB0aGUgdGhyZWUgc3BvcnRzLiAtLT4KPHBhdGggZmlsbD0idXJsKCNkb3RzKSIgb3BhY2l0eT0iLjEyIiBkPSJNMjggMTAzUTExNiAxOCAyMDQgNDhMODUgMTkwWiBNMzE3IDc0IDQ4MSA5NSAzODEgMjI3IDMzMiAxOTZaIi8+CjxlbGxpcHNlIGN4PSIyNDkiIGN5PSIyNTMiIHJ4PSIxNjEiIHJ5PSIxMiIgZmlsdGVyPSJ1cmwoI3VuZGVyKSIgZmlsbD0iIzMyNThhNSIgb3BhY2l0eT0iLjE2Ii8+CjxnIHN0cm9rZT0iY3VycmVudENvbG9yIiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiA8dXNlIGhyZWY9IiNzaGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzIgNDYpIHJvdGF0ZSgtOCkgc2NhbGUoMS4wMikiIGZpbGw9IiNmZmQ3MzEiLz4KIDx1c2UgaHJlZj0iI3NoaW5lIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0NDYgNjIpIHJvdGF0ZSgxMCkgc2NhbGUoMS4xNSkiIGZpbGw9IiNmZmYiLz4KIDx1c2UgaHJlZj0iI3NoaW5lIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0MTQgMjI5KSByb3RhdGUoNykgc2NhbGUoLjc3KSIgZmlsbD0iI2ZmZDczMSIvPgogPHVzZSBocmVmPSIjc2hpbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDM5IDIwNikgc2NhbGUoLjYzKSIgZmlsbD0iI2ZmZiIvPgo8L2c+CjxwYXRoIGQ9Ik0zMiAxMDAgMTMgODltMjYgMkwyNyA3NW0zNDQtNTEgOS0xNm0xIDIyIDE3LTExbTUwIDEzNyAyNS0zbS0yNyAxMiAxNyA0TTExNyAzNmwtMi0xNW0tOCAxNy02LTkiIHN0cm9rZT0iIzI3NWJmYSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTMyIDE1MCkgcm90YXRlKC0xNikgc2NhbGUoLjg4NSkgdHJhbnNsYXRlKC03NSAtMTA1KSI+CiA8dXNlIGhyZWY9IiNmcmFtZSIgZmlsdGVyPSJ1cmwoI2xpZnQpIiBmaWxsPSIjZmY3NDQ4Ii8+CiA8dXNlIGhyZWY9IiNidXJzdCIgZmlsbD0iI2ZmOWQ2NyIvPgogPHBhdGggZD0iTTAgMTQyIDE1MCA1N3YxNTBIMFoiIGZpbGw9InVybCgjZG90cykiIG9wYWNpdHk9Ii4yMiIvPgogPHVzZSBocmVmPSIjc3RyaXBlIiBmaWxsPSIjZmZmMGQzIi8+CiA8cGF0aCBkPSJtMCAxOTQgMTUwLTM5djUwcTAgNS01IDVINXEtNSAwLTUtNVoiIGZpbGw9ImN1cnJlbnRDb2xvciIvPgogPHBhdGggZD0iTTAgNVEwIDAgNSAwSDc3TDUyIDM3SDBaIiBmaWxsPSJjdXJyZW50Q29sb3IiLz4KIDx0ZXh0IHg9IjEyIiB5PSIyOCIgZmlsbD0id2hpdGUiIGZvbnQtc2l6ZT0iMjkiIGZvbnQtZmFtaWx5PSJIZWx2ZXRpY2EsQXJpYWwsc2Fucy1zZXJpZiIgbGV0dGVyLXNwYWNpbmc9Ii0yIiBmb250LXdlaWdodD0iOTAwIiBmb250LXN0eWxlPSJpdGFsaWMiPjI0PC90ZXh0PgogPHVzZSBocmVmPSIjdHJpbyIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTkgMTkzKSByb3RhdGUoLTE0KSIgY29sb3I9IndoaXRlIi8+CiA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2OCAxMDApIHJvdGF0ZSgtMjUpIj4KICA8Y2lyY2xlIHI9IjU1IiBjeT0iNSIgZmlsbD0iY3VycmVudENvbG9yIi8+CiAgPGNpcmNsZSByPSI1NSIgZmlsbD0iI2ZmNjMyZCIgc3Ryb2tlPSIjZmZmNGUzIiBzdHJva2Utd2lkdGg9IjgiLz4KICA8Y2lyY2xlIHI9IjU0IiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIzLjUiLz4KICA8cGF0aCBkPSJNLTUwIDE3US0xNSA1OCAxNiAzMVQ0Ny0yNVE2OCAxNyAyNiA0NS0yNyA3Mi01MCAxN1oiIGZpbGw9IiNlODQxMmIiLz4KICA8cGF0aCBkPSJNLTUwIDE3US0xNSA1OCAxNiAzMVQ0Ny0yNVE2OCAxNyAyNiA0NS0yNyA3Mi01MCAxN1oiIGZpbGw9InVybCgjZG90cykiIG9wYWNpdHk9Ii4zMyIvPgogIDxwYXRoIGQ9Ik0tNDMtMTNRLTMxLTQ1LTMtNDUiIHN0cm9rZT0iI2ZmYWI3MCIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cGF0aCBkPSJNLTUzIDRRLTQtMTAgNTMgM001LTUzUS0xMiAwIDMgNTRNLTM0LTQxUS0zIDAtMzMgNDJNMzktMzdRNiAxIDM5IDM4IiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSI0Ii8+CiA8L2c+CiA8cmVjdCB3aWR0aD0iMTUwIiBoZWlnaHQ9IjIxMCIgcng9IjUiIHN0cm9rZT0iY3VycmVudENvbG9yIiBzdHJva2Utd2lkdGg9IjIiLz4KPC9nPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzNTIgMTQ4KSByb3RhdGUoMTYpIHNjYWxlKC44OSkgdHJhbnNsYXRlKC03NSAtMTA1KSI+CiA8dXNlIGhyZWY9IiNmcmFtZSIgZmlsdGVyPSJ1cmwoI2xpZnQpIiBmaWxsPSIjZmZjZDFiIi8+CiA8dXNlIGhyZWY9IiNidXJzdCIgZmlsbD0iI2ZmZGY1MCIvPgogPHBhdGggZD0iTTAgNDUgMTUwIDEzOHY2OEgwWiIgZmlsbD0idXJsKCNkb3RzKSIgb3BhY2l0eT0iLjI1Ii8+CiA8dXNlIGhyZWY9IiNzdHJpcGUiIGZpbGw9IiNmZmYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE1MCkgc2NhbGUoLTEgMSkiLz4KIDxwYXRoIGQ9Im0wIDE1NSAxNTAgMzl2MTFxMCA1LTUgNUg1cS01IDAtNS01WiIgZmlsbD0iY3VycmVudENvbG9yIi8+CiA8cGF0aCBkPSJNMTUwIDVRMTUwIDAgMTQ1IDBINzVMOTkgMzdoNTFaIiBmaWxsPSJjdXJyZW50Q29sb3IiLz4KIDx0ZXh0IHg9IjEwNSIgeT0iMjgiIGZpbGw9IndoaXRlIiBmb250LWZhbWlseT0iSGVsdmV0aWNhLEFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI5MDAiIGZvbnQtc3R5bGU9Iml0YWxpYyIgZm9udC1zaXplPSIyOSIgbGV0dGVyLXNwYWNpbmc9Ii0yIj4wODwvdGV4dD4KIDx1c2UgaHJlZj0iI3RyaW8iIHRyYW5zZm9ybT0idHJhbnNsYXRlKDUwIDE5Mykgcm90YXRlKDE0KSIgY29sb3I9IndoaXRlIi8+CiA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg3OSAxMDIpIHJvdGF0ZSg0MykiPgogIDxjaXJjbGUgcj0iNTYiIGN5PSI0IiBmaWxsPSJjdXJyZW50Q29sb3IiLz4KICA8Y2lyY2xlIHI9IjU2IiBmaWxsPSJ3aGl0ZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSI4Ii8+CiAgPHBhdGggZD0iTS01NC0xMkMtMzEgNjMgNTAgMzEgNDQtMzJRNzIgMTYgMjkgNDdDLTkgNzMtNjQgMzktNTQtMTIiIGZpbGw9IiNjNmQ5ZmMiLz4KICA8cGF0aCBkPSJNLTUyIDJRMyA2NCA1NC0xMlE1NiAyOCAyNCA0OC00MCA3MC01MiAyIiBmaWxsPSJ1cmwoI2RvdHMpIiBvcGFjaXR5PSIuMjIiLz4KICA8dXNlIGhyZWY9IiNzZWFtIi8+PHVzZSBocmVmPSIjc2VhbSIgdHJhbnNmb3JtPSJyb3RhdGUoMTgwKSIvPgogIDxjaXJjbGUgcj0iNTQiIHN0cm9rZT0iY3VycmVudENvbG9yIiBzdHJva2Utd2lkdGg9IjMuNCIvPgogPC9nPgogPHJlY3Qgd2lkdGg9IjE1MCIgaGVpZ2h0PSIyMTAiIHJ4PSI1IiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIi8+CjwvZz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjQyIDEyOSkgcm90YXRlKC0zKSB0cmFuc2xhdGUoLTc1IC0xMDUpIj4KIDx1c2UgaHJlZj0iI2ZyYW1lIiBmaWx0ZXI9InVybCgjbGlmdCkiIGZpbGw9InVybCgjZmllbGQpIi8+CiA8cGF0aCBkPSJNMCA5OCAxMzMgMGgxMnE1IDAgNSA1djhMMCAxMjJabTAgNDFMMTUwIDMwdjdMMCAxNDZaTTAgMTY0IDE1MCA1NXYzMUwwIDE5NVoiIGZpbGw9IiM2MjljZmYiIG9wYWNpdHk9Ii43NSIvPgogPHBhdGggZD0iTTAgOTcgMTI0IDZIMlpNMTA1IDIxMEgxOWwxMzEtMTE1djYyWiIgZmlsbD0idXJsKCNkb3RzKSIgb3BhY2l0eT0iLjQiLz4KIDxwYXRoIGQ9Ik0wIDVRMCAwIDUgMEg3M0w0OSAzN0gwWiIgZmlsbD0iY3VycmVudENvbG9yIi8+CiA8dGV4dCB4PSIxMCIgeT0iMjgiIGZpbGw9IndoaXRlIiBmb250LWZhbWlseT0iSGVsdmV0aWNhLEFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI5MDAiIGZvbnQtc3R5bGU9Iml0YWxpYyIgZm9udC1zaXplPSIyOSIgbGV0dGVyLXNwYWNpbmc9Ii0yIj4xMjwvdGV4dD4KIDx1c2UgaHJlZj0iI3N0YXIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEzMCAxOSkgc2NhbGUoLjg0KSIgZmlsbD0iI2ZmZGU0NyIgc3Ryb2tlPSJjdXJyZW50Q29sb3IiIHN0cm9rZS13aWR0aD0iMS43Ii8+CiA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg3NSAxMDYpIHJvdGF0ZSgzMikiPgogIDxwYXRoIGQ9Ik0wLTY5Qy01My00OC01MyA0OCAwIDY5IDUzIDQ4IDUzLTQ4IDAtNjlaIiBmaWxsPSJjdXJyZW50Q29sb3IiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iOSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik0wLTY5Qy01My00OC01MyA0OCAwIDY5IDUzIDQ4IDUzLTQ4IDAtNjlaIiBmaWxsPSIjYmE1OTM2IiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIzLjciIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNMC02NlEtMTktMyAwIDY2Qy01MSAzOS00OC00NCAwLTY2IiBmaWxsPSIjZWY4NzUwIi8+CiAgPHBhdGggZD0iTTE2LTU1QzUwLTYgNiA0OS05IDU5TDAgNjZDMzkgNDggNTEtMjEgMTYtNTUiIGZpbGw9IiM4MDM3MjgiLz4KICA8cGF0aCBkPSJNMTYtNTVDNTAtNiA2IDQ5LTkgNTlMMCA2NkMzOSA0OCA1MS0yMSAxNi01NSIgZmlsbD0idXJsKCNkb3RzKSIgb3BhY2l0eT0iLjU2Ii8+CiAgPHBhdGggZD0iTS0yNC00NlEtNC0zOSAyNC00NkwzMS0zNVE0LTI2LTMxLTM1Wk0tMjQgNDZRLTQgMzkgMjQgNDZMMzEgMzVRNCAyNi0zMSAzNVoiIGZpbGw9IiNmZmY2ZGUiIHN0cm9rZT0iY3VycmVudENvbG9yIiBzdHJva2Utd2lkdGg9IjEuOCIvPgogIDxwYXRoIGQ9Ik0wLTY4Qy0xNC0zNS0xNiAyNyAwIDY4IiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyLjciLz4KICA8cGF0aCBkPSJNLTEwLTIzUS0xNCAwLTEwIDIzIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSI5IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cGF0aCBpZD0ibGFjZSIgZD0iTS0xOC0xOWgxNm0tMTcgOWgxNm0tMTcgMTBoMTZtLTE2IDEwaDE2bS0xNSA5aDE2IiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cGF0aCBkPSJNLTE4LTE5aDE2bS0xNyA5aDE2bS0xNyAxMGgxNm0tMTYgMTBoMTZtLTE1IDloMTYiIHN0cm9rZT0iI2ZmZjhlNiIgc3Ryb2tlLXdpZHRoPSIzLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogPC9nPgogPHBhdGggZD0iTTAgMTYzbDc1IDIyIDc1LTIydjQycTAgNS01IDVINXEtNSAwLTUtNVoiIGZpbGw9ImN1cnJlbnRDb2xvciIvPgogPHBhdGggZD0ibTAgMTcyIDQ5IDE0djRMMCAxNzZabTE1MCAwLTQ5IDE0djRsNDktMTRaIiBmaWxsPSIjN2ZhZWZmIi8+CiA8cGF0aCBkPSJtMCAxODIgNDYgMTJ2MkwwIDE4NVptMTUwIDAtNDYgMTJ2Mmw0Ni0xMVoiIGZpbGw9IndoaXRlIi8+CiA8dXNlIGhyZWY9IiN0cmlvIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg3NSAxOTUpIHNjYWxlKDEuMTYpIiBjb2xvcj0iI2ZmZGIyOSIvPgogPHJlY3Qgd2lkdGg9IjE1MCIgaGVpZ2h0PSIyMTAiIHJ4PSI1IiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIi8+CjwvZz4KPC9zdmc+Cg==" width="510" height="284" alt="">
+      </section>
+      <div class="panel">
+        <form id="create" novalidate>
+          <div class="row heading">
+            <h2>Make a list</h2>
+            <button type="button" class="text-btn accent" id="example"><svg class="icon"><use href="#dice"/></svg>Try example</button>
+          </div>
+          <div class="field">
+            <label for="name">Set name</label>
+            <input id="name" name="set" type="text" maxlength="80" placeholder="e.g. 2026 Topps Football Base" autocomplete="off" required aria-describedby="name-error">
+            <p class="error" id="name-error" role="alert" hidden></p>
+          </div>
+          <div class="field">
+            <div class="row"><label for="numbers">Card numbers</label><span id="count" aria-live="polite"></span></div>
+            <textarea id="numbers" name="numbers" required rows="4" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="e.g. 7, 12, 24–28, 89, 301" aria-describedby="hint number-error"></textarea>
+            <p id="number-error" class="error" role="alert" hidden></p>
+            <p id="hint" class="hint">Use spaces, commas or ranges. Repeats count once.</p>
+          </div>
+          <fieldset>
+            <legend>Pick limit per person</legend>
+            <div class="limits">
+              <label><input type="radio" name="limit" value="0" checked><span>No limit</span></label>
+              <label><input type="radio" name="limit" value="5"><span>5 cards</span></label>
+              <label><input type="radio" name="limit" value="10"><span>10 cards</span></label>
+            </div>
+          </fieldset>
+          <button type="submit" class="primary"><svg class="icon"><use href="#link"/></svg>Create link</button>
+          <p class="footnote"><svg class="icon"><use href="#lock"/></svg>No account needed. Anyone with the link can view.</p>
+        </form>
+
+        <section id="ready" hidden>
+          <div class="row heading">
+            <h2 tabindex="-1" id="ready-title">Your link is ready</h2>
+            <button type="button" class="text-btn accent" id="edit"><svg class="icon"><use href="#pen"/></svg>Edit list</button>
+          </div>
+          <div class="summary">
+            <h3 id="share-name"></h3>
+            <p id="share-size"></p>
+          </div>
+          <label for="url">Your pick list link</label>
+          <input readonly id="url" type="text" spellcheck="false">
+          <div class="share-actions">
+            <button type="button" class="primary" id="copy-link"><svg class="icon"><use href="#copy"/></svg><span>Copy link</span></button>
+            <button type="button" class="outline" id="share" hidden><svg class="icon"><use href="#share-icon"/></svg>Share</button>
+          </div>
+          <p class="hint" id="link-info" role="status">Send this link in your group or chat.</p>
+          <a id="open-preview" class="preview" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#preview"/></svg>Open collector view</a>
+          <p class="note">This link shows a snapshot. Picks don’t reserve cards. If your list changes, create and share a new link.</p>
+        </section>
+      </div>
+    </div>
+
+    <section id="picker" class="collect" hidden>
+      <div class="pick-head">
+        <p class="overline" id="size"></p>
+        <h1 id="set-title" tabindex="-1"></h1>
+        <p id="prompt"></p>
+      </div>
+      <div class="grid" role="group" aria-label="Available card numbers" id="cards"></div>
+      <p class="end">Want to share your own dupes? <a href="./" class="accent">Make a list</a></p>
+      <div class="dock">
+        <div class="dock-inner">
+          <div class="row">
+            <span id="picked" aria-live="polite"></span>
+            <button type="button" id="clear" class="text-btn accent" hidden>Clear</button>
+          </div>
+          <div id="picks"></div>
+          <button type="button" class="primary" id="copy-reply" disabled><svg class="icon"><use href="#copy"/></svg><span>Copy reply</span></button>
+        </div>
+      </div>
+    </section>
+    <section id="broken" class="panel" hidden>
+      <h2>Can’t open this list</h2>
+      <p id="problem" role="alert"></p>
+      <a href="./" class="accent">Make your own list</a>
+    </section>
+  </main>
+
+  <dialog id="guide" aria-labelledby="guide-title">
+    <div class="row heading"><h2 id="guide-title">How it works</h2><button class="close" aria-label="Close"><svg class="icon"><use href="#cross"/></svg></button></div>
+    <ol>
+      <li><strong>List your extras</strong><p>Use one set and version per link. Enter numbers from 1 to 9999, such as #7, 26 or 30–34. Each number appears once, up to 1,000 different cards.</p></li>
+      <li><strong>Share your link</strong><p>Choose an optional pick limit and send the link in a chat. Anyone with it can read the set and numbers. Keep personal details out.</p></li>
+      <li><strong>Confirm in chat</strong><p>Collectors tap the cards they want, copy a reply and paste it back in the chat. You confirm what’s still available.</p></li>
+    </ol>
+    <p class="note">The list lives in the link. Picks stay on the collector’s device and never reserve a card. Editing creates a new link.</p>
+  </dialog>
+  <dialog id="message" aria-labelledby="message-title">
+    <div class="row heading"><h2 id="message-title">Your reply</h2><button class="close" aria-label="Close"><svg class="icon"><use href="#cross"/></svg></button></div>
+    <p id="copy-status" role="status"></p>
+    <textarea readonly rows="4" id="draft" aria-label="Reply to the sender"></textarea>
+    <button class="primary" type="button" id="copy-again"><svg class="icon"><use href="#copy"/></svg><span>Copy again</span></button>
+    <p class="note">You’ll need to send the message yourself. The sender confirms availability.</p>
+  </dialog>
+<script>
+(()=>{
+"use strict";
+// A shared link is a snapshot. All input, including a received link, is untrusted.
+const invalidLink = 'This link is incomplete or invalid. Ask the sender for a fresh link.';
+const maxCards = 1000;
+const maxNumber = 9999;
+
+function setName(raw) {
+  const name = raw.replace(/\s+/g,' ').trim();
+  if (!name) throw Error('Enter the name of the set you’re sharing.');
+  if (name.length > 80 || /[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/u.test(name))
+    throw Error('Use up to 80 characters without hidden formatting.');
+  return name;
+}
+
+function parseCards(raw) {
+  if (raw.length > 16000) throw Error('Paste a shorter list of up to 1,000 different cards.');
+  const cleaned = raw.trim().replace(/#\s*(?=[0-9])/g,'#').replace(/(\d)[ \t]*[-–—−][ \t]*(?=#?\d)/g,'$1-');
+  const tokens = cleaned.split(/[,;\s]+/).filter(Boolean);
+  if (!tokens.length) throw Error('Add at least one card number.');
+  const seen = new Set();
+  let duplicates = 0;
+  for (const token of tokens) {
+    const m = /^#?(\d+)(?:-#?(\d+))?$/.exec(token);
+    const sample = '“' + token.slice(0,20) + (token.length > 20 ? '…' : '') + '”';
+    if (!m) throw Error('Check ' + sample + '. Use numbers or ranges like 8-12.');
+    const first = Number(m[1]), last = Number(m[2] ?? m[1]);
+    if (first < 1 || last < 1 || first > maxNumber || last > maxNumber)
+      throw Error('Check ' + sample + '. Card numbers must be from 1 to 9999.');
+    if (first > last) throw Error('Reverse ' + sample + ' to ' + last + '-' + first + '.');
+    for (let i=first; i<=last; i++) {
+      if (seen.has(i)) duplicates++;
+      else seen.add(i);
+      if (seen.size > maxCards) throw Error('Split this into lists of up to 1,000 different cards.');
+    }
+  }
+  return { cards:[...seen].sort((a,b) => a-b), duplicates };
+}
+
+// Store gaps between sorted numbers so even 1,000 cards fit in a chat link.
+// The count lets the reader catch a link cut short by a messaging app.
+function encodeList({name, limit, cards}) {
+  const bytes = [...new TextEncoder().encode(JSON.stringify([name,limit,cards.length])), 0];
+  let prev = 0;
+  for (const n of cards) {
+    const gap = n-prev;
+    if (gap < 128) bytes.push(gap);
+    else bytes.push(128+(gap>>8), gap&255);
+    prev=n;
+  }
+  return '#p1-' + btoa(String.fromCharCode(...bytes)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+
+function decodeList(hash) {
+  try {
+    if (hash.length > 2400 || !/^#p1-[a-zA-Z0-9_-]+$/.test(hash)) throw Error();
+    const bytes=Uint8Array.from(atob(hash.slice(4).replace(/-/g,'+').replace(/_/g,'/')), x => x.charCodeAt(0));
+    const offset=bytes.indexOf(0);
+    if (offset < 1) throw Error();
+    const [name,limit,count]=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes.slice(0,offset)));
+    if (typeof name !== 'string' || name !== setName(name) || ![0,5,10].includes(limit) ||
+        !Number.isInteger(count) || count < 1 || count > maxCards) throw Error();
+    const cards=[];
+    let n=0;
+    for (let i=offset+1; i<bytes.length; i++) {
+      const first=bytes[i];
+      const gap=first<128 ? first : (first-128)*256+bytes[++i];
+      if (!gap || n+gap>maxNumber) throw Error();
+      n+=gap;
+      cards.push(n);
+    }
+    const result={name,limit,cards};
+    if (cards.length!==count || encodeList(result)!==hash) throw Error();
+    return result;
+  } catch {
+    throw Error(invalidLink);
+  }
+}
+
+function reply(name, selection) {
+  const picks=[...selection].sort((a,b) => a-b);
+  if (!picks.length) return '';
+  const count=picks.length;
+  return 'Hi! I’d like ' + (count===1 ? 'this card' : 'these ' + count + ' cards') + ' from ' + name +
+    ' — ' + picks.map(n=>'#'+n).join(', ') + '. ' + (count===1 ? 'Is it' : 'Are they') + ' still available?';
+}
+
+
+const $ = id => document.getElementById(id);
+const form = $('create'), nameField = $('name'), numbers = $('numbers');
+const initialTitle=document.title;
+const offline=location.protocol==='file:';
+const plural = n => n.toLocaleString('en-US') + (n===1?' card':' cards');
+const selected=new Set();
+let current=null;
+let sampleUndo=null;
+if (offline) {
+  form.querySelector('button[type=submit]').lastChild.textContent='Preview list';
+  document.querySelector('.footnote').textContent='Local preview · Link sharing works on the web.';
+  $('ready-title').textContent='Your list is ready';
+  $('url').hidden=true;
+  document.querySelector('label[for=url]').hidden=true;
+  document.querySelector('.share-actions').hidden=true;
+  $('open-preview').className='primary';
+  $('open-preview').removeAttribute('target');
+  document.querySelector('#ready .note').textContent='This is a local preview. Try picking cards and copying a reply. Link sharing works once the app is online.';
+  document.querySelectorAll('a[href="./"]').forEach(a=>a.setAttribute('href','#'));
+}
+
+for (const icon of document.querySelectorAll('svg.icon')) icon.setAttribute('aria-hidden','true');
+$('show-help').addEventListener('click',()=>$('guide').showModal());
+for (const dialog of document.querySelectorAll('dialog')) {
+  dialog.querySelector('.close').addEventListener('click',()=>dialog.close());
+  dialog.addEventListener('click',e=>{
+    if (e.target!==dialog) return;
+    const r=dialog.getBoundingClientRect();
+    if (e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom) dialog.close();
+  });
+}
+
+function errorField(field,id,text='') {
+  $(id).textContent=text;
+  $(id).hidden=!text;
+  field.setAttribute('aria-invalid',String(!!text));
+}
+
+function validateNumbers(showError) {
+  try {
+    const {cards,duplicates}=parseCards(numbers.value);
+    $('count').textContent=plural(cards.length);
+    $('hint').textContent=duplicates ? 'Combined ' + duplicates + (duplicates===1?' repeated number.':' repeated numbers.') : 'Use spaces, commas or ranges. Repeats count once.';
+    errorField(numbers,'number-error');
+    return cards;
+  } catch(e) {
+    $('count').textContent='';
+    $('hint').textContent='Use spaces, commas or ranges. Repeats count once.';
+    errorField(numbers,'number-error',showError ? e.message : '');
+    return null;
+  }
+}
+function endExample() {
+  sampleUndo=null;
+  $('example').lastChild.textContent='Try example';
+}
+form.addEventListener('input',()=>{
+  endExample();
+  errorField(nameField,'name-error');
+  validateNumbers(false);
+});
+numbers.addEventListener('blur',()=>validateNumbers(!!numbers.value.trim()));
+$('example').addEventListener('click',()=>{
+  if (sampleUndo) {
+    nameField.value=sampleUndo.name;
+    numbers.value=sampleUndo.numbers;
+    form.elements.limit.value=sampleUndo.limit;
+    endExample();
+  } else {
+    sampleUndo={name:nameField.value,numbers:numbers.value,limit:form.elements.limit.value};
+    nameField.value='2026 Topps Football Base';
+    numbers.value='7, 12, 24–28, 36, 44, 58, 60, 73, 89, 105, 121, 145, 167, 193, 212, 238, 259, 277, 301, 345';
+    form.elements.limit.value='5';
+    $('example').lastChild.textContent='Undo example';
+  }
+  errorField(nameField,'name-error');
+  validateNumbers(false);
+});
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const cards=validateNumbers(true);
+  let name;
+  try {
+    name=setName(nameField.value);
+    errorField(nameField,'name-error');
+  } catch(e) {
+    errorField(nameField,'name-error',e.message);
+    nameField.focus();
+    return;
+  }
+  if (!cards) { numbers.focus(); return; }
+  const limit=Number(form.elements.limit.value);
+  const url=new URL(location.href);
+  url.search='';
+  url.hash=encodeList({name,cards,limit});
+  $('share-name').textContent=name;
+  $('share-size').textContent=plural(cards.length)+' · '+(limit?'Up to '+limit+' picks per person':'No pick limit');
+  $('url').value=offline?'':url.href;
+  $('open-preview').href=offline?url.hash:url.href;
+  $('link-info').hidden=offline;
+  $('link-info').textContent='Send this link in your group or chat.';
+  $('copy-link').querySelector('span').textContent='Copy link';
+  $('share').hidden=offline || !navigator.share;
+  form.hidden=true;
+  $('ready').hidden=false;
+  $('ready-title').focus({preventScroll:true});
+  $('ready-title').scrollIntoView({block:'nearest'});
+});
+
+$('edit').addEventListener('click',()=>{
+  $('ready').hidden=true;
+  form.hidden=false;
+  nameField.focus();
+});
+$('url').addEventListener('click',e=>e.target.select());
+async function copyField(el) {
+  try {
+    await navigator.clipboard.writeText(el.value);
+    return true;
+  } catch {
+    el.focus();
+    el.select();
+    el.setSelectionRange(0,el.value.length);
+    try { return document.execCommand('copy'); } catch { return false; }
+  }
+}
+
+$('copy-link').addEventListener('click',async()=>{
+  const copied=await copyField($('url'));
+  $('copy-link').querySelector('span').textContent=copied?'Link copied':'Copy link';
+  $('link-info').textContent=copied?'Paste the link into your chat to share the list.':'Copy the selected link using your device’s Copy command.';
+});
+$('share').addEventListener('click',async()=>{
+  try { await navigator.share({title:'Pick My Dupes',url:$('url').value}); }
+  catch(e) { if(e.name!=='AbortError') $('link-info').textContent='Sharing is unavailable. Use Copy link instead.'; }
+});
+
+function syncFooter() {
+  const size=selected.size;
+  const limit=current.limit;
+  const full=limit && size>=limit && size<current.cards.length;
+  $('picked').textContent= (limit && limit<current.cards.length ? size+' of '+limit : size) + ' picked' + (full?' · Tap a pick to swap':'');
+  $('picks').textContent=[...selected].sort((a,b)=>a-b).map(n=>'#'+n).join(', ');
+  $('clear').hidden=!size;
+  $('copy-reply').disabled=!size;
+  for (const btn of $('cards').children) {
+    const active=selected.has(Number(btn.value));
+    btn.setAttribute('aria-pressed',String(active));
+    btn.disabled=!!full && !active;
+  }
+}
+$('cards').addEventListener('click',e=>{
+  const btn=e.target.closest('button');
+  if (!btn || btn.disabled) return;
+  const n=Number(btn.value);
+  if (selected.has(n)) selected.delete(n);
+  else if (!current.limit || selected.size<current.limit) selected.add(n);
+  syncFooter();
+});
+$('clear').addEventListener('click',()=>{
+  selected.clear();
+  syncFooter();
+  $('cards').firstChild?.focus({preventScroll:true});
+});
+async function copyReply() {
+  const copied=await copyField($('draft'));
+  $('message-title').textContent=copied?'Reply copied':'Your reply';
+  $('copy-status').textContent=copied?'Paste this in the chat where you got the link.':'Select and copy the text below, then paste it in your chat.';
+  $('copy-again').querySelector('span').textContent=copied?'Copy again':'Copy reply';
+}
+$('copy-reply').addEventListener('click',()=>{
+  if (!selected.size) return;
+  $('draft').value=reply(current.name,selected);
+  $('message-title').textContent='Your reply';
+  $('copy-status').textContent='';
+  $('message').showModal();
+  copyReply();
+});
+$('draft').addEventListener('click',e=>e.target.select());
+$('copy-again').addEventListener('click',copyReply);
+
+function route() {
+  document.title=initialTitle;
+  for (const dialog of document.querySelectorAll('dialog[open]')) dialog.close();
+  $('maker').hidden=!!location.hash;
+  $('picker').hidden=true;
+  $('broken').hidden=true;
+  selected.clear();
+  if (!location.hash) {
+    $('ready').hidden=true;
+    form.hidden=false;
+    validateNumbers(false);
+    return;
+  }
+  try {
+    current=decodeList(location.hash);
+  } catch(e) {
+    $('problem').textContent=e.message;
+    $('broken').hidden=false;
+    return;
+  }
+  const {name,cards,limit}=current;
+  document.title=name+' · Pick My Dupes';
+  $('set-title').textContent=name;
+  $('size').textContent=plural(cards.length)+' listed';
+  $('prompt').textContent=(limit && limit<cards.length ? 'Pick up to '+limit+' cards.' : 'Tap the cards you want.')+' Copy your reply and send it back in chat.';
+  const group=document.createDocumentFragment();
+  for (const n of cards) {
+    const btn=document.createElement('button');
+    btn.value=n;
+    btn.textContent='#'+n;
+    btn.setAttribute('aria-label','Card '+n);
+    group.append(btn);
+  }
+  $('cards').replaceChildren(group);
+  $('picker').hidden=false;
+  syncFooter();
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+route();
+
+
+})();
+</script>
+</body>
+</html>
